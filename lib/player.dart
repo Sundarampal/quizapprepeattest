@@ -10,7 +10,8 @@ class Player extends StatefulWidget {
   const Player({
     super.key,
     required this.quizTitle,
-    required this.questionsUrl, required String quizId,
+    required this.questionsUrl,
+    required String quizId,
   });
 
   @override
@@ -21,8 +22,8 @@ class _PlayerState extends State<Player> {
   QuestionSet? questionSet;
   int qIndex = 0;
   int score = 0;
-  bool answered = false;
-  String selectedOption = "";
+
+  List<String?> userAnswers = [];
 
   @override
   void initState() {
@@ -36,28 +37,31 @@ class _PlayerState extends State<Player> {
 
     setState(() {
       questionSet = QuestionSet.fromJson(data);
+      userAnswers =
+      List<String?>.filled(questionSet!.questions.length, null);
     });
   }
 
   void _selectOption(String key) {
-    if (answered) return;
-
     final q = questionSet!.questions[qIndex];
-    if (key == q.answer) score++;
+
+    if (userAnswers[qIndex] != null &&
+        userAnswers[qIndex] == q.answer) {
+      score--;
+    }
+
+    if (key == q.answer) {
+      score++;
+    }
 
     setState(() {
-      selectedOption = key;
-      answered = true;
+      userAnswers[qIndex] = key;
     });
   }
 
   void _nextQuestion() {
     if (qIndex < questionSet!.questions.length - 1) {
-      setState(() {
-        qIndex++;
-        answered = false;
-        selectedOption = "";
-      });
+      setState(() => qIndex++);
     } else {
       Navigator.pushReplacement(
         context,
@@ -65,9 +69,17 @@ class _PlayerState extends State<Player> {
           builder: (_) => Results(
             score: score,
             total: questionSet!.questions.length,
+            questions: questionSet!.questions,
+            userAnswers: userAnswers,
           ),
         ),
       );
+    }
+  }
+
+  void _previousQuestion() {
+    if (qIndex > 0) {
+      setState(() => qIndex--);
     }
   }
 
@@ -81,7 +93,8 @@ class _PlayerState extends State<Player> {
     }
 
     final q = questionSet!.questions[qIndex];
-    final optionKeys = q.options.keys.toList(); // A, B, C, D
+    final optionKeys = q.options.keys.toList();
+    final selectedOption = userAnswers[qIndex];
 
     return Scaffold(
       appBar: AppBar(title: Text(widget.quizTitle)),
@@ -90,14 +103,11 @@ class _PlayerState extends State<Player> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             Text(
               "Question ${qIndex + 1} / ${questionSet!.questions.length}",
               style: const TextStyle(fontSize: 16),
             ),
-
             const SizedBox(height: 12),
-
             Text(
               q.question,
               style: const TextStyle(
@@ -105,15 +115,13 @@ class _PlayerState extends State<Player> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-
             const SizedBox(height: 20),
 
-            /// ✅ OPTIONS FROM MAP
             ...List.generate(optionKeys.length, (i) {
               final key = optionKeys[i];
               Color color = Colors.deepPurple;
 
-              if (answered) {
+              if (selectedOption != null) {
                 if (key == q.answer) {
                   color = Colors.green;
                 } else if (key == selectedOption) {
@@ -141,16 +149,22 @@ class _PlayerState extends State<Player> {
 
             const Spacer(),
 
-            Align(
-              alignment: Alignment.bottomRight,
-              child: ElevatedButton(
-                onPressed: answered ? _nextQuestion : null,
-                child: Text(
-                  qIndex == questionSet!.questions.length - 1
-                      ? "Finish"
-                      : "Next",
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                ElevatedButton(
+                  onPressed: qIndex > 0 ? _previousQuestion : null,
+                  child: const Text("Back"),
                 ),
-              ),
+                ElevatedButton(
+                  onPressed: _nextQuestion,
+                  child: Text(
+                    qIndex == questionSet!.questions.length - 1
+                        ? "Finish"
+                        : "Next",
+                  ),
+                ),
+              ],
             ),
           ],
         ),
