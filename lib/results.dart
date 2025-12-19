@@ -24,6 +24,10 @@ class Results extends StatelessWidget {
       }
     }
 
+    final attempted = attemptedIndexes.length;
+    final percentage =
+    attempted == 0 ? 0 : ((score / attempted) * 100).toStringAsFixed(2);
+
     return Scaffold(
       appBar: AppBar(title: const Text("Result")),
       body: Padding(
@@ -31,10 +35,21 @@ class Results extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              "Score : $score / ${attemptedIndexes.length}",
+              "Score : $score / $attempted",
               style: const TextStyle(
-                fontSize: 24,
+                fontSize: 22,
                 fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 10),
+
+            Text(
+              "Percentage : $percentage %",
+              style: const TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.bold,
+                color: Colors.deepPurple,
               ),
             ),
 
@@ -67,16 +82,13 @@ class Results extends StatelessWidget {
                           Text(
                             "Your Answer : $userAns",
                             style: TextStyle(
-                              color:
-                              isCorrect ? Colors.green : Colors.red,
+                              color: isCorrect ? Colors.green : Colors.red,
                             ),
                           ),
 
                           Text(
                             "Correct Answer : ${q.answer}",
-                            style: const TextStyle(
-                              color: Colors.green,
-                            ),
+                            style: const TextStyle(color: Colors.green),
                           ),
 
                           Align(
