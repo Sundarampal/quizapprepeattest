@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:quizapprepeattest/subject2.0.dart';
 import 'package:quizapprepeattest/utilities.dart';
-import 'package:quizapprepeattest/utilities.dart';
+
 class Startpage extends StatefulWidget {
   const Startpage({super.key});
+
   @override
   State<Startpage> createState() => _StartpageState();
 }
@@ -27,7 +28,8 @@ class _StartpageState extends State<Startpage> {
     if (!mounted) return;
     setState(() {
       examlist = nRemote is List ? nRemote : [];
-      notice = examlist.isEmpty ? 'Failed to load examlist.' : 'Loading subjects...';
+      notice =
+      examlist.isEmpty ? 'Failed to load examlist.' : 'Loading subjects...';
     });
 
     final sRemote = await Utilities.downloadJson(
@@ -37,11 +39,7 @@ class _StartpageState extends State<Startpage> {
     if (!mounted) return;
     setState(() {
       subjects = sRemote is List ? sRemote : [];
-      if (subjects.isEmpty) {
-        notice = 'Failed to load subjects.';
-      } else {
-        notice = '';
-      }
+      notice = subjects.isEmpty ? 'Failed to load subjects.' : '';
     });
   }
 
@@ -56,6 +54,43 @@ class _StartpageState extends State<Startpage> {
         padding: const EdgeInsets.all(12),
         child: Column(
           children: [
+            /// 🔵 PROFILE SECTION
+            Card(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  children: [
+                    /// PROFILE IMAGE
+                    const CircleAvatar(
+                      radius: 35,
+                      backgroundImage: AssetImage('assets/profile.png'),
+                    ),
+                    const SizedBox(width: 12),
+
+                    /// CONTACT DETAILS
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: const [
+                        Text(
+                          'Sundram Pal',
+                          style: TextStyle(
+                              fontSize: 16, fontWeight: FontWeight.bold),
+                        ),
+                        SizedBox(height: 4),
+                        Text('📞 9336158002,9889935240'),
+                        Text('📧 sundram2526@gmail.com'),
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 10),
+
             const Text(
               'Welcome to Quiz App',
               style: TextStyle(
@@ -65,8 +100,10 @@ class _StartpageState extends State<Startpage> {
               ),
             ),
             const SizedBox(height: 8),
+
             if (notice.isNotEmpty)
               Text(notice, style: const TextStyle(color: Colors.green)),
+
             Expanded(
               child: ListView(
                 children: [
@@ -79,8 +116,10 @@ class _StartpageState extends State<Startpage> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) =>
-                              Subject(subjects: subjects, subject: null,),
+                          builder: (_) => Subject(
+                            subjects: subjects,
+                            subject: null,
+                          ),
                         ),
                       );
                     },
