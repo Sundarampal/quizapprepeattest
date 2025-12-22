@@ -28,8 +28,7 @@ class _StartpageState extends State<Startpage> {
     if (!mounted) return;
     setState(() {
       examlist = nRemote is List ? nRemote : [];
-      notice =
-      examlist.isEmpty ? 'Failed to load examlist.' : 'Loading subjects...';
+      notice = examlist.isEmpty ? 'Failed to load examlist.' : 'Loading subjects...';
     });
 
     final sRemote = await Utilities.downloadJson(
@@ -48,42 +47,56 @@ class _StartpageState extends State<Startpage> {
     final examlistWidgets = Utilities.examlistWidgets(examlist, context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Quiz App')),
+      appBar: AppBar(
+        title: const Text('Quiz App'),
+        backgroundColor: Colors.deepPurple,
+      ),
       backgroundColor: const Color(0xFFF2E9FE),
       body: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
           children: [
-            /// 🔵 PROFILE SECTION
+            /// 🔵 PROFILE CARD
             Card(
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
+              elevation: 3,
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Row(
                   children: [
-                    /// PROFILE IMAGE
-                    const CircleAvatar(
-                      radius: 35,
-                      backgroundImage: AssetImage('assets/profile.png'),
+                    /// ✅ IMAGE (100% WORKING)
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(40),
+                      child: Image.asset(
+                        'assets/sundram2.png',
+                        width: 70,
+                        height: 70,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return const Icon(Icons.person, size: 70);
+                        },
+                      ),
                     ),
+
                     const SizedBox(width: 12),
 
-                    /// CONTACT DETAILS
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: const [
                         Text(
                           'Sundram Pal',
                           style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.bold),
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         SizedBox(height: 4),
-                        Text('📞 9336158002,9889935240'),
+                        Text('📞 9336158002, 9889935240'),
                         Text('📧 sundram2526@gmail.com'),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -99,10 +112,14 @@ class _StartpageState extends State<Startpage> {
                 color: Colors.green,
               ),
             ),
+
             const SizedBox(height: 8),
 
             if (notice.isNotEmpty)
-              Text(notice, style: const TextStyle(color: Colors.green)),
+              Text(
+                notice,
+                style: const TextStyle(color: Colors.green),
+              ),
 
             Expanded(
               child: ListView(
