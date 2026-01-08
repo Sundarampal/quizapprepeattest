@@ -41,9 +41,9 @@ class _PlayerState extends State<Player> {
       List<String?>.filled(questionSet!.questions.length, null);
     });
   }
-  
+
   void _selectOption(String key) {
-    if (userAnswers[qIndex] != null) return; // already answered
+    if (userAnswers[qIndex] != null) return;
 
     final q = questionSet!.questions[qIndex];
 
@@ -52,7 +52,7 @@ class _PlayerState extends State<Player> {
     }
 
     setState(() {
-      userAnswers[qIndex] = key; // lock answer
+      userAnswers[qIndex] = key;
     });
   }
 
@@ -122,12 +122,12 @@ class _PlayerState extends State<Player> {
 
               if (selectedOption != null) {
                 if (key == q.answer) {
-                  bgColor = Colors.green; // correct
+                  bgColor = Colors.green;
                 } else if (key == selectedOption &&
                     selectedOption != q.answer) {
-                  bgColor = Colors.red; // wrong selected
+                  bgColor = Colors.red;
                 } else {
-                  bgColor = Colors.grey; // other options
+                  bgColor = Colors.grey;
                 }
               }
 
