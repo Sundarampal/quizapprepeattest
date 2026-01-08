@@ -41,21 +41,18 @@ class _PlayerState extends State<Player> {
       List<String?>.filled(questionSet!.questions.length, null);
     });
   }
-
+  
   void _selectOption(String key) {
-    final q = questionSet!.questions[qIndex];
+    if (userAnswers[qIndex] != null) return; // already answered
 
-    if (userAnswers[qIndex] != null &&
-        userAnswers[qIndex] == q.answer) {
-      score--;
-    }
+    final q = questionSet!.questions[qIndex];
 
     if (key == q.answer) {
       score++;
     }
 
     setState(() {
-      userAnswers[qIndex] = key;
+      userAnswers[qIndex] = key; // lock answer
     });
   }
 
@@ -117,17 +114,20 @@ class _PlayerState extends State<Player> {
             ),
             const SizedBox(height: 20),
 
+
             ...List.generate(optionKeys.length, (i) {
               final key = optionKeys[i];
-              Color color = Colors.deepPurple;
+
+              Color bgColor = Colors.deepPurple;
 
               if (selectedOption != null) {
                 if (key == q.answer) {
-                  color = Colors.green;
-                } else if (key == selectedOption) {
-                  color = Colors.red;
+                  bgColor = Colors.green; // correct
+                } else if (key == selectedOption &&
+                    selectedOption != q.answer) {
+                  bgColor = Colors.red; // wrong selected
                 } else {
-                  color = Colors.grey;
+                  bgColor = Colors.grey; // other options
                 }
               }
 
@@ -136,12 +136,20 @@ class _PlayerState extends State<Player> {
                 margin: const EdgeInsets.only(bottom: 10),
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: color,
+                    backgroundColor: bgColor,
+                    disabledBackgroundColor: bgColor,
                   ),
-                  onPressed: () => _selectOption(key),
+
+                  onPressed: selectedOption == null
+                      ? () => _selectOption(key)
+                      : null,
+
                   child: Text(
                     "$key. ${q.options[key]}",
-                    style: const TextStyle(fontSize: 16),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               );

@@ -47,18 +47,15 @@ class _StartpageState extends State<Startpage> {
         title: const Text('Quiz App'),
         backgroundColor: Colors.deepPurple,
       ),
-
       body: Stack(
         children: [
-          // 🔹 SCREENSHOT BACKGROUND (full page screenshot from HTML)
           Positioned.fill(
-            child: Image.asset(
-              '', // apka screenshot asset
+            child: Image.network(
+              'https://images.unsplash.com/photo-1512820790803-83ca734da794',
               fit: BoxFit.cover,
             ),
           ),
-
-          // 🔹 ORIGINAL CONTENT
+          // 🔥 ORIGINAL CONTENT
           Padding(
             padding: const EdgeInsets.all(12),
             child: Column(
@@ -99,9 +96,7 @@ class _StartpageState extends State<Startpage> {
                     ),
                   ),
                 ),
-
                 const SizedBox(height: 10),
-
                 const Text(
                   'Welcome to Quiz App',
                   style: TextStyle(
@@ -110,7 +105,6 @@ class _StartpageState extends State<Startpage> {
                     color: Colors.white,
                   ),
                 ),
-
                 if (notice.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.all(8),
@@ -119,20 +113,18 @@ class _StartpageState extends State<Startpage> {
                       style: const TextStyle(color: Colors.white),
                     ),
                   ),
-
                 Expanded(
                   child: ListView(
                     children: [
                       ...examWidgets,
                       const SizedBox(height: 12),
 
-                      // 🔹 SMALL BUTTON
                       Center(
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 40, // chhota width
-                              vertical: 12,   // chhota height
+                              horizontal: 120,
+                              vertical: 20,
                             ),
                             textStyle: const TextStyle(
                               fontSize: 14,
